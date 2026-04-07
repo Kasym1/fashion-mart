@@ -15,12 +15,15 @@ return new class extends Migration {
             $table->unsignedBigInteger('client_id')->nullable()->after('id');
             $table->foreign('client_id')->references('id')->on('clients')->onDelete('set null');
 
-            $table->softDeletes();
+            // @review: В миграции 2026_04_07_041931_add_deleted_at_to_products_table уже добавляли sofrDeletes()
+            //          поэтому тут при миграции ошибка. Вы точно запускали миграцию?
+//            $table->softDeletes();
         });
     }
 
     public function down(): void
     {
+        // @review: Когда удаляются колонки лучше проверить его наличии Schema::hasColumn()
         Schema::table('products', function (Blueprint $table) {
             $table->dropForeign(['client_id']);
             $table->dropColumn('client_id');

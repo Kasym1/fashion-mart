@@ -24,6 +24,11 @@ class ClientController extends Controller
 
     public function store(Request $request)
     {
+        // @review: Валидация лучше выносить в отдельный класс request
+        // @review: Используйте массив ['required', 'string', 'max:255'] он удобнее чем строка.
+        //          Если будете работать с более сложней валидацией
+        // @review: Почему можно добавить 2 одинаковые почты, исправьте.
+        // @review: Номер телефона это только цифры
         $data = $request->validate([
             'name'  => 'required|string|max:255',
             'email' => 'required|string|email|max:255',
@@ -43,6 +48,7 @@ class ClientController extends Controller
 
     public function edit(Client $client)
     {
+        // @review: Тут не нужны категории и теги
         $categories = Category::all();
         $tags = Tag::all();
         return view('client.edit', compact('client', 'categories', 'tags'));

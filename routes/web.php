@@ -13,6 +13,16 @@ Route::get('/fashion', function () {
     return 'FashionMart 🔥';
 });
 
+/**
+ * @review: Общие замечания будут тут
+ * - При добавлении продукта нельзя добавить категорию и теги.
+ * - - Видимо вы их создавали сам через БД, но в тестовых проектах нужно писать seeder
+ * - - Сидеры так же на клиентов и продукты нужны
+ * - Нет пакетов debugbar (https://github.com/fruitcake/laravel-debugbar) и ide-helper (https://github.com/barryvdh/laravel-ide-helper)
+ * - Если удалить клиента, у которого есть товары, то товары переходят на другого клиента, это неправильно. Нужно исправить.
+ * - - Какие решения предложите? Ничего менять пока не нужно
+ */
+
 
 Route::get('/client', [ClientController::class, 'index'])->name('client.index');
 Route::get('/client/create', [ClientController::class, 'create'])->name('client.create');

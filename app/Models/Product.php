@@ -12,8 +12,10 @@ class Product extends Model
 
     use SoftDeletes;
 
+    // @review: Зачем указали таблицу?
     protected $table = 'products';
-
+    
+    // @review: Зачем отключили guard?
     protected $guarded = false;
 
     protected $fillable = [

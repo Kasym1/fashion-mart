@@ -11,9 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // @review: Чисто мое предпочтение. Создавать смежную таблицу в одной миграции с созданием таблицы, с которой связвают
         Schema::create('product_tag', function (Blueprint $table) {
+            // @review: Зачем id? Обычно не указывают
             $table->id();
-
+            
+            // @review: Все что ниже можно написать 2 строками (не считая timestamps())
+            //          $table->foreignIdFor(Product::class)->constrained();
+            //          $table->foreignIdFor(Tag::class)->constrained();
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('tag_id');
 

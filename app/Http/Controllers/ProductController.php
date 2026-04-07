@@ -63,7 +63,7 @@ class ProductController extends Controller
         ]);
 
         $tags = $data['tags'] ?? [];
-        unset($data['tags']);
+        unset($data['tags']); // @review: Нет же смысла в unset()
 
         $product->update($data);
         $product->tags()->sync($tags);

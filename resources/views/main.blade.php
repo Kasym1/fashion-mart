@@ -15,6 +15,7 @@
             <nav class="navbar navbar-expand-lg navbar-light bg-light">
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav">
+                        {{-- // @review: Активный пункт меню должен выделятся --}}
                         <li class="nav-item active">
                             <a class="nav-link" href="{{route('main.index')}}">Main <span
                                     class="sr-only">(current)</span></a>
